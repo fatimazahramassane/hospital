@@ -1,9 +1,7 @@
 package ma.enset.hospital;
 
-import ma.enset.hospital.entities.Medecin;
-import ma.enset.hospital.entities.Patient;
-import ma.enset.hospital.entities.RendezVous;
-import ma.enset.hospital.entities.StatutRDV;
+import ma.enset.hospital.entities.*;
+import ma.enset.hospital.repositories.ConsultationRepository;
 import ma.enset.hospital.repositories.MedcinRepository;
 import ma.enset.hospital.repositories.PatientRepository;
 import ma.enset.hospital.repositories.RendezVousRepository;
@@ -26,6 +24,7 @@ public class HospitalApplication  {
 	CommandLineRunner start(PatientRepository patientRepository
 							, MedcinRepository medcinRepository
 							, RendezVousRepository rendezVousRepository
+							, ConsultationRepository consultationRepository
 							) {
           return args ->
 		  {   Stream.of("Mohamed","Hassan","najat")
@@ -61,6 +60,16 @@ public class HospitalApplication  {
 			  rendezVous.setPatient(patient);
 
 			  rendezVousRepository.save(rendezVous);
+
+			  RendezVous rendezVous1=rendezVousRepository.findById(1L).orElse(null);
+			  Consultation consultation =new Consultation();
+
+			  consultation.setDateConsultation(new Date());
+			  consultation.setRendezVous(rendezVous1);
+			  consultation.setRapport("Rapport de la con..........");
+			  consultationRepository.save(consultation);
+
+
 
 
 
