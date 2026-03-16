@@ -1,8 +1,12 @@
 package ma.enset.hospital;
 
+import ma.enset.hospital.entities.Medecin;
 import ma.enset.hospital.entities.Patient;
+import ma.enset.hospital.entities.RendezVous;
+import ma.enset.hospital.entities.StatutRDV;
 import ma.enset.hospital.repositories.MedcinRepository;
 import ma.enset.hospital.repositories.PatientRepository;
+import ma.enset.hospital.repositories.RendezVousRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -21,6 +25,7 @@ public class HospitalApplication  {
 	@Bean
 	CommandLineRunner start(PatientRepository patientRepository
 							, MedcinRepository medcinRepository
+							, RendezVousRepository rendezVousRepository
 							) {
           return args ->
 		  {   Stream.of("Mohamed","Hassan","najat")
@@ -33,6 +38,33 @@ public class HospitalApplication  {
 					  patient.setMalade(false);
 					  patientRepository.save(patient);
 				  });
+			  Stream.of("Aymen","fatimazahra","malak")
+					  .forEach(name->
+							  //PatientRepository.save(new Patient(null,"Hassan",new Date(),false, null));
+					  {
+						  Medecin medecin =new Medecin();
+						  medecin.setNom(name);
+						  medecin.setEmail(name+"@gmail.com");
+						  medecin.setSpecialite(Math.random()>0.5?"Cardio":"Dentiste");
+
+						  medecin.getRendezVous();
+						  medcinRepository.save(medecin);
+					  });
+
+			  Patient patient =patientRepository.findById(1L).orElse(null);
+			  Patient patient1 =patientRepository.findByNom("Mohamed");
+			  Medecin medecin = medcinRepository.findByNom("malak");
+			  RendezVous rendezVous=new RendezVous();
+			  rendezVous.setDate(new Date());
+			  rendezVous.setStatus(StatutRDV.PENDING);
+			  rendezVous.setMedcin(medecin);
+			  rendezVous.setPatient(patient);
+
+			  rendezVousRepository.save(rendezVous);
+
+
+
+
 
 
 
