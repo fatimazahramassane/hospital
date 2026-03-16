@@ -2,23 +2,26 @@ package ma.enset.hospital.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import java.util.Date;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
-@Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor //@Builder
+@Entity
 public class RendezVous {
-    @id @GeneratedValue ( strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue ( strategy = GenerationType.IDENTITY)
     private Long id ;
     private Date date ;
     private StatutRDV status;
 
     @ManyToOne
-    private ma.enset.hospitalapp.entities.Patient patient;
+    private Patient patient;
     @ManyToOne
     private Medecin medcin ;
+    @OneToOne(mappedBy = "rendezVous")
+    private Consultation consultation;
 
 }
