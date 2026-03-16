@@ -5,6 +5,7 @@ import ma.enset.hospital.repositories.ConsultationRepository;
 import ma.enset.hospital.repositories.MedcinRepository;
 import ma.enset.hospital.repositories.PatientRepository;
 import ma.enset.hospital.repositories.RendezVousRepository;
+import ma.enset.hospital.service.HospitalService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -21,10 +22,10 @@ public class HospitalApplication  {
 
 	}
 	@Bean
-	CommandLineRunner start(PatientRepository patientRepository
-							, MedcinRepository medcinRepository
-							, RendezVousRepository rendezVousRepository
-							, ConsultationRepository consultationRepository
+	CommandLineRunner start(HospitalService hospitalService
+							,PatientRepository patientRepository,
+							MedcinRepository medcinRepository,
+							RendezVousRepository rendezVousRepository
 							) {
           return args ->
 		  {   Stream.of("Mohamed","Hassan","najat")
@@ -35,7 +36,7 @@ public class HospitalApplication  {
 					  patient.setNom(name);
 					  patient.setDateNaissance(new Date());
 					  patient.setMalade(false);
-					  patientRepository.save(patient);
+					  hospitalService.savePatient(patient);
 				  });
 			  Stream.of("Aymen","fatimazahra","malak")
 					  .forEach(name->
@@ -47,7 +48,7 @@ public class HospitalApplication  {
 						  medecin.setSpecialite(Math.random()>0.5?"Cardio":"Dentiste");
 
 						  medecin.getRendezVous();
-						  medcinRepository.save(medecin);
+						  hospitalService.saveMedecin(medecin);
 					  });
 
 			  Patient patient =patientRepository.findById(1L).orElse(null);
@@ -59,7 +60,7 @@ public class HospitalApplication  {
 			  rendezVous.setMedcin(medecin);
 			  rendezVous.setPatient(patient);
 
-			  rendezVousRepository.save(rendezVous);
+			  hospitalService.saveRDV(rendezVous);
 
 			  RendezVous rendezVous1=rendezVousRepository.findById(1L).orElse(null);
 			  Consultation consultation =new Consultation();
@@ -67,7 +68,7 @@ public class HospitalApplication  {
 			  consultation.setDateConsultation(new Date());
 			  consultation.setRendezVous(rendezVous1);
 			  consultation.setRapport("Rapport de la con..........");
-			  consultationRepository.save(consultation);
+			  hospitalService.saveConsultation(consultation);
 
 
 
