@@ -1,5 +1,6 @@
 package ma.enset.hospital.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import java.util.Date;
@@ -13,16 +14,20 @@ import lombok.NoArgsConstructor;
 @Entity
 public class RendezVous {
     @Id @GeneratedValue ( strategy = GenerationType.IDENTITY)
-    private Long id ;
+    private String id ;
     private Date date ;
     @Enumerated(EnumType.STRING)
     private StatutRDV status;
 
     @ManyToOne
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+
     private Patient patient;
     @ManyToOne
     private Medecin medcin ;
     @OneToOne(mappedBy = "rendezVous")
     private Consultation consultation;
 
+    public void setId() {
+    }
 }

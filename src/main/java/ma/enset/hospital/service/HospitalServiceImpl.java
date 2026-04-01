@@ -12,6 +12,8 @@ import ma.enset.hospital.repositories.RendezVousRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 @Service
 @Transactional
 
@@ -43,9 +45,11 @@ public class HospitalServiceImpl implements HospitalService {
 
     }
 
+
     @Override
     public RendezVous saveRDV(RendezVous rendezVous) {
-       return rendezVousRepository.save(rendezVous);
+        rendezVous.setId(UUID.randomUUID().toString());
+        return rendezVousRepository.save(rendezVous);
 
     }
 

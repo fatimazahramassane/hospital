@@ -1,5 +1,6 @@
 package ma.enset.hospital.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,10 +13,12 @@ import java.util.Collection;
 @AllArgsConstructor //@Builder
 public class Medecin {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    /// ana bdelt id long to sting
+    private String id;
     private String nom ;
     private String email ;
     private String specialite ;
     @OneToMany(mappedBy="medcin",fetch = FetchType.LAZY)
+    @JsonProperty(access=JsonProperty.Access.WRITE_ONLY)
     private Collection<RendezVous> rendezVous;
 }

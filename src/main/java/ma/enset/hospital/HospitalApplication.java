@@ -60,9 +60,9 @@ public class HospitalApplication  {
 			  rendezVous.setMedcin(medecin);
 			  rendezVous.setPatient(patient);
 
-			  hospitalService.saveRDV(rendezVous);
-
-			  RendezVous rendezVous1=rendezVousRepository.findById(1L).orElse(null);
+			  RendezVous saveRDV=hospitalService.saveRDV(rendezVous);
+              System.out.println(saveRDV.getId());
+			  RendezVous rendezVous1=rendezVousRepository.findAll().get(0);
 			  Consultation consultation =new Consultation();
 
 			  consultation.setDateConsultation(new Date());
